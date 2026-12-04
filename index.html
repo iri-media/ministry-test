@@ -14,6 +14,8 @@
     --ele:#45A9F5; --ele-bg:#E3F3FF;
     --youth:#8B78F0; --youth-bg:#EFEBFF;
     --media:#22B89C; --media-bg:#DFF7F1;
+    --mid:#FF8A5B; --mid-bg:#FFEDE4;
+    --ngs:#3FBF7F; --ngs-bg:#E2F7EA;
     --accent:#FF7E8A;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -69,7 +71,12 @@
   .loading .dots span:nth-child(1){background:var(--pre)}
   .loading .dots span:nth-child(2){background:var(--ele);animation-delay:.15s}
   .loading .dots span:nth-child(3){background:var(--youth);animation-delay:.3s}
-  .loading .dots span:nth-child(4){background:var(--media);animation-delay:.45s}
+  .loading .dots span:nth-child(4){background:var(--mid);animation-delay:.45s}
+  .loading .dots span:nth-child(5){background:var(--ngs);animation-delay:.6s}
+  .role{display:inline-flex;align-items:center;gap:6px;font-family:'Jua';font-size:20px;padding:6px 16px;border-radius:99px;color:#fff;margin:6px 0 2px}
+  .tag .role svg{width:20px;height:20px;margin:0;display:inline-block}
+  .role-desc{font-size:14.5px;color:var(--soft);margin-top:4px;word-break:keep-all}
+  .friends svg{width:52px;height:52px}
   @keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
   .loading p{font-family:'Jua';font-size:21px;margin-top:22px}
 
@@ -132,12 +139,13 @@
         <path d="M168 100l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#9BB8FF"/>
       </svg>
       <h1>나는 어디서<br><em>빛나는</em> 사람일까?</h1>
-      <p class="sub">하나님이 내게 주신 성품과 마음,<br>어떤 사역에서 가장 반짝일까요?<br>8개의 질문으로 알아봐요!</p>
+      <p class="sub">하나님이 내게 주신 성품과 마음,<br>어떤 사역에서 가장 반짝일까요?<br>8개의 질문으로 알아봐요!<br><small style="font-size:13.5px">미취학부 · 취학부 · 중등국 · 고등국 · 뉴젠스쿨</small></p>
       <div class="friends" aria-hidden="true">
         <svg viewBox="0 0 120 120" id="mini-pre"></svg>
         <svg viewBox="0 0 120 120" id="mini-ele"></svg>
-        <svg viewBox="0 0 120 120" id="mini-youth"></svg>
-        <svg viewBox="0 0 120 120" id="mini-media"></svg>
+        <svg viewBox="0 0 120 120" id="mini-mid"></svg>
+        <svg viewBox="0 0 120 120" id="mini-high"></svg>
+        <svg viewBox="0 0 120 120" id="mini-ngs"></svg>
       </div>
       <label class="nm" for="nm">결과 이름표에 들어갈 이름 (선택)</label>
       <input id="nm" maxlength="8" placeholder="예) 김신광" autocomplete="off">
@@ -164,7 +172,7 @@
   <!-- 로딩 -->
   <section class="screen" id="s-load">
     <div class="card loading">
-      <div class="dots"><span></span><span></span><span></span><span></span></div>
+      <div class="dots"><span></span><span></span><span></span><span></span><span></span></div>
       <p>나에게 꼭 맞는 사역을<br>찾고 있어요...</p>
     </div>
   </section>
@@ -251,6 +259,33 @@ const ART = {
     <path d="M28 56q0-38 32-38t32 38" stroke="#5E8BFF" stroke-width="6" fill="none" stroke-linecap="round"/>
     <rect x="20" y="48" width="14" height="22" rx="6" fill="#5E8BFF"/>
     <rect x="86" y="48" width="14" height="22" rx="6" fill="#5E8BFF"/>`,
+  mid: `<ellipse cx="60" cy="113" rx="30" ry="4" fill="#F2D9C8"/>
+    <path d="M30 112q0-28 30-28t30 28z" fill="#FF8A5B"/>
+    <circle cx="60" cy="58" r="29" fill="#F6DDB8"/>
+    <ellipse cx="32" cy="62" rx="9" ry="18" fill="#C98B5A" transform="rotate(15 32 62)"/>
+    <ellipse cx="88" cy="62" rx="9" ry="18" fill="#C98B5A" transform="rotate(-15 88 62)"/>
+    <path d="M33 46q1-24 27-24t27 24z" fill="#FF8A5B"/>
+    <rect x="80" y="40" width="18" height="7" rx="3.5" fill="#E5703F"/>
+    <circle cx="60" cy="24" r="3" fill="#E5703F"/>
+    <circle cx="49" cy="57" r="3.4" fill="#3b2f2a"/><circle cx="71" cy="57" r="3.4" fill="#3b2f2a"/>
+    <circle cx="50" cy="55.8" r="1.1" fill="#fff"/><circle cx="72" cy="55.8" r="1.1" fill="#fff"/>
+    <ellipse cx="60" cy="69" rx="12" ry="9" fill="#FFF3E2"/>
+    <ellipse cx="60" cy="65" rx="4" ry="3" fill="#5a3d2b"/>
+    <path d="M56 71q4 4 8 0" stroke="#5a3d2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="42" cy="66" r="4.5" fill="#FF9EAA" opacity=".6"/><circle cx="78" cy="66" r="4.5" fill="#FF9EAA" opacity=".6"/>`,
+  ngs: `<ellipse cx="60" cy="113" rx="30" ry="4" fill="#F2D9C8"/>
+    <path d="M30 112q0-28 30-28t30 28z" fill="#3FBF7F"/>
+    <path d="M60 30v-12" stroke="#2FA866" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="52" cy="17" rx="8" ry="4.5" fill="#5BD08F" transform="rotate(-25 52 17)"/>
+    <ellipse cx="68" cy="15" rx="8" ry="4.5" fill="#5BD08F" transform="rotate(25 68 15)"/>
+    <circle cx="37" cy="36" r="11" fill="#3b3f4a"/><circle cx="83" cy="36" r="11" fill="#3b3f4a"/>
+    <circle cx="60" cy="58" r="29" fill="#fff" stroke="#E6E6E6" stroke-width="2"/>
+    <ellipse cx="48" cy="57" rx="7" ry="9" fill="#3b3f4a" transform="rotate(25 48 57)"/>
+    <ellipse cx="72" cy="57" rx="7" ry="9" fill="#3b3f4a" transform="rotate(-25 72 57)"/>
+    <circle cx="49" cy="56" r="2.6" fill="#fff"/><circle cx="71" cy="56" r="2.6" fill="#fff"/>
+    <ellipse cx="60" cy="67" rx="4" ry="3" fill="#3b3f4a"/>
+    <path d="M56 72q4 3.5 8 0" stroke="#3b3f4a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="41" cy="68" r="4.5" fill="#FF9EAA" opacity=".6"/><circle cx="79" cy="68" r="4.5" fill="#FF9EAA" opacity=".6"/>`,
   media: `<ellipse cx="60" cy="113" rx="30" ry="4" fill="#F2D9C8"/>
     <path d="M30 112q0-28 30-28t30 28z" fill="#22B89C"/>
     <path d="M33 42L37 13L57 31Z" fill="#9AA5B1"/><path d="M38 36L40 21L50 31Z" fill="#FFC4CE"/>
@@ -271,52 +306,88 @@ const ART = {
 };
 
 const Q = [
-  { icon:"🎈", t:"친구들과 모였을 때, 나는 주로?",
-    o:[["pre","누가 불편하진 않은지 살피며 따뜻하게 챙겨요"],["ele","게임이나 놀이를 제안하고 분위기를 띄워요"],["youth","조용히 옆에서 진지한 이야기를 들어줘요"],["media","사진과 영상으로 그날의 추억을 남겨요"]]},
-  { icon:"😊", t:"내 마음이 가장 몽글몽글해지는 순간은?",
-    o:[["pre","누군가 나를 보고 활짝 웃으며 안길 때"],["ele","함께 무언가를 해내고 다 같이 \"와!\" 할 때"],["youth","깊은 대화 끝에 \"고마워요\"라는 말을 들을 때"],["media","내가 준비한 화면과 소리 덕분에 모두가 집중할 때"]]},
-  { icon:"📖", t:"하나님의 말씀을 나눈다면, 나는 이렇게!",
-    o:[["pre","노래와 율동, 그림으로 쉽고 즐겁게"],["ele","재미있는 이야기와 퀴즈로 생생하게"],["youth","함께 질문하고 삶에 연결해 고민하며"],["media","영상과 화면 자료로 한눈에 쏙 들어오게"]]},
-  { icon:"💥", t:"갑자기 눈물 바다, 소란이 벌어졌다면?",
-    o:[["pre","일단 꼭 안아주고 토닥토닥 진정시켜요"],["ele","재치 있는 한마디로 분위기를 확 바꿔요"],["youth","차분하게 무슨 일인지 이유부터 들어봐요"],["media","음악을 틀거나 화면을 띄워 시선을 모아요"]]},
-  { icon:"🎨", t:"내가 자신 있는 건?",
-    o:[["pre","만들기, 꾸미기, 손으로 하는 것들"],["ele","레크리에이션 진행, 퀴즈 내기"],["youth","고민 상담, 성실한 카톡 답장"],["media","영상 편집, PPT·디자인, 장비 다루기"]]},
-  { icon:"🌷", t:"나를 한 단어로 표현한다면?",
-    o:[["pre","포근함"],["ele","에너지"],["youth","든든함"],["media","꼼꼼함"]]},
-  { icon:"🙏", t:"기도할 때 내 마음이 더 가는 쪽은?",
-    o:[["pre","아이들이 하나님을 처음 만나는 순간"],["ele","말씀이 습관이 되어 쑥쑥 자라는 모습"],["youth","흔들리는 시기에 믿음을 붙잡는 다음세대"],["media","다음세대가 예배에 온전히 몰입하는 것"]]},
-  { icon:"⛪", t:"내가 꿈꾸는 사역의 한 장면은?",
-    o:[["pre","작은 손을 잡고 함께 찬양하는 모습"],["ele","웃음소리 가득한 교실에서 말씀을 배우는 모습"],["youth","예배 후 남아서 진솔하게 이야기 나누는 모습"],["media","뒤에서 화면과 소리로 예배를 빛내는 모습"]]}
+  { icon:"🎈", t:"친구들과 모였을 때, 나는 주로?", o:[
+    ["pre","누가 불편하진 않은지 살피며 따뜻하게 챙겨요"],
+    ["ele","게임이나 놀이를 제안하고 분위기를 띄워요"],
+    ["mid","장난도 받아주며 같이 웃다 보면 금방 친해져요"],
+    ["high","조용히 옆에서 진지한 이야기를 들어줘요"],
+    ["ngs","다 같이 해볼 만한 새로운 활동을 기획해요"]]},
+  { icon:"😊", t:"내 마음이 가장 몽글몽글해지는 순간은?", o:[
+    ["pre","누군가 나를 보고 활짝 웃으며 안길 때"],
+    ["ele","함께 무언가를 해내고 다 같이 \"와!\" 할 때"],
+    ["mid","시큰둥하던 친구가 먼저 말을 걸어올 때"],
+    ["high","깊은 대화 끝에 \"고마워요\"라는 말을 들을 때"],
+    ["ngs","함께 만든 결과물을 보며 뿌듯할 때"]]},
+  { icon:"📖", t:"하나님의 말씀을 나눈다면, 나는 이렇게!", o:[
+    ["pre","노래와 율동, 그림으로 쉽고 즐겁게"],
+    ["ele","재미있는 이야기와 퀴즈로 생생하게"],
+    ["mid","요즘 관심사와 연결해 공감하며"],
+    ["high","함께 질문하고 삶과 진로에 연결하며"],
+    ["ngs","직접 만들고 체험하는 활동으로"]]},
+  { icon:"💥", t:"갑자기 소란이 벌어졌다면?", o:[
+    ["pre","일단 꼭 안아주고 토닥토닥 진정시켜요"],
+    ["ele","재치 있는 한마디로 분위기를 확 바꿔요"],
+    ["mid","웃으며 받아주되 선은 분명하게 그어요"],
+    ["high","차분하게 무슨 일인지 이유부터 들어봐요"],
+    ["ngs","다 같이 할 수 있는 활동으로 자연스럽게 전환해요"]]},
+  { icon:"🙏", t:"기도할 때 내 마음이 더 가는 쪽은?", o:[
+    ["pre","아이들이 하나님을 처음 만나는 순간"],
+    ["ele","말씀이 습관이 되어 쑥쑥 자라는 모습"],
+    ["mid","사춘기의 흔들림 속에서도 교회에 머무는 것"],
+    ["high","진로와 입시 앞에서도 믿음을 붙잡는 것"],
+    ["ngs","주일 오후까지 교회가 즐거운 배움터가 되는 것"]]},
+  { icon:"🤝", t:"섬김을 맡는다면, 나는 이런 일이 편해요", o:[
+    ["class","아이들 곁에서 얼굴을 마주하며 만나는 일"],
+    ["admin","출석·명단·준비물처럼 뒤에서 꼼꼼히 챙기는 일"],
+    ["media","영상·음향·사진·디자인을 다루는 일"]]},
+  { icon:"🎨", t:"내가 자신 있는 건?", o:[
+    ["class","대화하고, 들어주고, 기도해 주기"],
+    ["admin","정리, 일정 관리, 문서·엑셀 다루기"],
+    ["media","영상 편집, PPT, 카메라·장비 다루기"]]},
+  { icon:"⛪", t:"내가 꿈꾸는 사역의 한 장면은?", o:[
+    ["class","우리 반 아이들과 둘러앉아 말씀을 나누는 모습"],
+    ["admin","내가 준비한 덕분에 모든 게 매끄럽게 돌아가는 모습"],
+    ["media","내가 띄운 화면과 소리로 예배가 살아나는 모습"]]}
 ];
+const DEPTS = ["pre","ele","mid","high","ngs"], ROLES_K = ["class","admin","media"];
 
 const R = {
-  pre:{ dept:"미취학부 교사", nick:"포근한 품의 사역자", color:"var(--pre)", bg:"var(--pre-bg)", ink:"#B8730E",
+  pre:{ dept:"미취학부", nick:"포근한 품의 사역자", color:"var(--pre)", bg:"var(--pre-bg)", ink:"#B8730E",
     desc:"당신은 존재만으로도 따뜻한 사람이에요. 아직 말보다 마음으로 느끼는 아이들에게, 당신의 미소와 품은 그 자체로 '하나님의 사랑'이 됩니다. 아이들이 생애 처음 만나는 하나님을 가장 포근하게 소개해 줄 사람, 바로 당신이에요.",
     chips:["#포근함","#다정한_눈맞춤","#찬양과_율동","#첫_만남의_기억"],
-    verse:"예수께서 보시고 노하시어 이르시되 어린 아이들이 내게 오는 것을 용납하고 금하지 말라",
-    ref:"마가복음 10:14", wait:"미취학부 아이들이" },
-  ele:{ dept:"취학부 교사", nick:"신나는 이야기꾼 사역자", color:"var(--ele)", bg:"var(--ele-bg)", ink:"#1F78BF",
+    verse:"예수께서 보시고 노하시어 이르시되 어린 아이들이 내게 오는 것을 용납하고 금하지 말라", ref:"마가복음 10:14", wait:"미취학부 아이들이" },
+  ele:{ dept:"취학부", nick:"신나는 이야기꾼 사역자", color:"var(--ele)", bg:"var(--ele-bg)", ink:"#1F78BF",
     desc:"당신이 있는 곳엔 웃음이 끊이지 않아요! 호기심 많고 에너지 넘치는 아이들과 함께 뛰고 웃으며 말씀을 살아 있는 이야기로 전해 줄 수 있는 사람이에요. 오늘 배운 말씀이 아이들의 평생 습관이 되도록 이끌어 주세요.",
     chips:["#에너지_뿜뿜","#재미있는_이야기","#함께_성장","#말씀_습관"],
-    verse:"마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라",
-    ref:"잠언 22:6", wait:"취학부 아이들이" },
-  youth:{ dept:"중고등부 교사", nick:"든든한 동행 사역자", color:"var(--youth)", bg:"var(--youth-bg)", ink:"#5B46C9",
-    desc:"당신은 묵묵히 곁을 지켜주는 든든한 사람이에요. 고민 많고 흔들리는 시기를 지나는 청소년들에게 필요한 건 정답보다 '내 편'이에요. 끝까지 들어주고 함께 기도해 주는 당신의 동행이 한 영혼의 믿음을 지켜냅니다.",
+    verse:"마땅히 행할 길을 아이에게 가르치라 그리하면 늙어도 그것을 떠나지 아니하리라", ref:"잠언 22:6", wait:"취학부 아이들이" },
+  mid:{ dept:"중등국", nick:"친구 같은 든든한 형·언니 사역자", color:"var(--mid)", bg:"var(--mid-bg)", ink:"#D9622F",
+    desc:"당신은 장난도 웃으며 받아주는, 편하게 다가갈 수 있는 사람이에요. 사춘기에 막 들어선 중학생들에게 필요한 건 잔소리보다 '믿고 기댈 수 있는 어른'이에요. 흔들리는 시기에도 교회가 편한 곳이 되도록 곁을 지켜 주세요.",
+    chips:["#친근함","#공감_장인","#웃음과_선","#교회가_편한_곳"],
+    verse:"너는 청년의 때에 너의 창조주를 기억하라", ref:"전도서 12:1", wait:"중등국 친구들이" },
+  high:{ dept:"고등국", nick:"든든한 동행 사역자", color:"var(--youth)", bg:"var(--youth-bg)", ink:"#5B46C9",
+    desc:"당신은 묵묵히 곁을 지켜주는 든든한 사람이에요. 진로와 입시로 고민 많은 고등학생들에게 필요한 건 정답보다 '내 편'이에요. 끝까지 들어주고 함께 기도해 주는 당신의 동행이 한 영혼의 믿음을 지켜냅니다.",
     chips:["#든든함","#경청의_은사","#믿음의_멘토","#끝까지_동행"],
-    verse:"청년이 무엇으로 그의 행실을 깨끗하게 하리이까 주의 말씀만 지킬 따름이니이다",
-    ref:"시편 119:9", wait:"중고등부 친구들이" },
-  media:{ dept:"멀티미디어 스탭 교사", nick:"예배를 빛내는 무대 뒤 사역자", color:"var(--media)", bg:"var(--media-bg)", ink:"#138A73",
-    desc:"당신은 보이지 않는 곳에서 더 빛나는 사람이에요. 화면 하나, 소리 하나까지 꼼꼼히 챙기는 당신 덕분에 아이들은 예배에 온전히 몰입할 수 있어요. 영상과 음향, 사진과 디자인으로 다음세대 예배를 함께 세워 주세요.",
-    chips:["#꼼꼼함","#영상과_음향","#무대_뒤_주인공","#예배를_빛내는_손"],
-    verse:"무슨 일을 하든지 마음을 다하여 주께 하듯 하고 사람에게 하듯 하지 말라",
-    ref:"골로새서 3:23", wait:"차세대 예배가" }
+    verse:"청년이 무엇으로 그의 행실을 깨끗하게 하리이까 주의 말씀만 지킬 따름이니이다", ref:"시편 119:9", wait:"고등국 친구들이" },
+  ngs:{ dept:"뉴젠스쿨", nick:"함께 만들어 가는 배움터 사역자", color:"var(--ngs)", bg:"var(--ngs-bg)", ink:"#23874F",
+    desc:"당신은 새로운 걸 함께 만들어 가는 걸 즐기는 사람이에요. 주일 오후 양육 프로그램 뉴젠스쿨에서 직접 해보고, 만들고, 체험하며 말씀이 삶이 되도록 다음세대를 길러 주세요. 교회가 즐거운 배움터가 되는 건 바로 당신 덕분이에요.",
+    chips:["#아이디어_뱅크","#체험_활동","#함께_만들기","#삶이_되는_말씀"],
+    verse:"예수는 지혜와 키가 자라가며 하나님과 사람에게 더욱 사랑스러워 가시더라", ref:"누가복음 2:52", wait:"뉴젠스쿨 친구들이" }
+};
+const ROLES = {
+  class:{ name:"반교사", color:"#FF6F91", desc:"아이들 곁에서 얼굴을 마주하며 말씀과 사랑을 전하는 자리예요.",
+    icon:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#fff"/></svg>' },
+  admin:{ name:"행정교사", color:"#F0A23A", desc:"출석·명단·준비를 챙겨 부서가 매끄럽게 돌아가게 돕는 자리예요.",
+    icon:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5" fill="#fff"/><rect x="9" y="2.5" width="6" height="4" rx="1.5" fill="#F0A23A" stroke="#fff" stroke-width="1.5"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4" stroke="#F0A23A" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  media:{ name:"멀티미디어 스탭", color:"#22B89C", desc:"영상·음향·사진으로 다음세대 예배를 빛내는 자리예요.",
+    icon:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" fill="#fff"/><rect x="8" y="4" width="6" height="4" rx="1.2" fill="#fff"/><circle cx="12" cy="13.5" r="3.6" fill="#22B89C"/></svg>' }
 };
 
 let cur = 0, ans = [], userName = "";
 const $ = id => document.getElementById(id);
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); }
 
-$('mini-pre').innerHTML = ART.pre; $('mini-ele').innerHTML = ART.ele; $('mini-youth').innerHTML = ART.youth; $('mini-media').innerHTML = ART.media;
+ART.high = ART.youth;
+$('mini-pre').innerHTML = ART.pre; $('mini-ele').innerHTML = ART.ele; $('mini-mid').innerHTML = ART.mid; $('mini-high').innerHTML = ART.youth; $('mini-ngs').innerHTML = ART.ngs;
 
 $('startBtn').onclick = () => { userName = $('nm').value.trim(); cur = 0; ans = []; renderQ(); show('s-q'); };
 $('backBtn').onclick = () => { if(cur>0){ cur--; ans.pop(); renderQ(); } else show('s-intro'); };
@@ -335,7 +406,7 @@ function renderQ(){
     const [k, txt] = q.o[idx];
     const b = document.createElement('button');
     b.className = 'opt';
-    b.innerHTML = `<b>${"ABCD"[n]}</b><span></span>`;
+    b.innerHTML = `<b>${"ABCDE"[n]}</b><span></span>`;
     b.querySelector('span').textContent = txt;
     b.onclick = () => {
       b.classList.add('sel');
@@ -348,20 +419,27 @@ function renderQ(){
   });
 }
 
+function pickTop(keys, answers){
+  const score = {}; keys.forEach(k => score[k] = 0);
+  answers.forEach(k => { if(k in score) score[k]++; });
+  const max = Math.max(...Object.values(score));
+  const top = keys.filter(k => score[k]===max);
+  if(top.length === 1) return top[0];
+  for(let i = answers.length-1; i >= 0; i--) if(top.includes(answers[i])) return answers[i];
+  return top[0];
+}
 function finish(){
   $('barFill').style.width = '100%';
   show('s-load');
-  const score = {pre:0, ele:0, youth:0, media:0};
-  ans.forEach(k => score[k]++);
-  const max = Math.max(...Object.values(score));
-  const top = Object.keys(score).filter(k => score[k]===max);
-  let pick = top.length===1 ? top[0] : (top.includes(ans[ans.length-1]) ? ans[ans.length-1] : top[0]);
-  sendToSheet({ type:"테스트", name:userName, result:R[pick].dept, answers:ans.map(k=>R[k].dept.replace(" 교사","")).join(" / ") });
-  setTimeout(() => renderResult(pick), 1600);
+  const d = pickTop(DEPTS, ans), ro = pickTop(ROLES_K, ans);
+  const label = R[d].dept + " · " + ROLES[ro].name;
+  sendToSheet({ type:"테스트", name:userName, result:label,
+    answers: ans.map(k => (R[k] ? R[k].dept : ROLES[k].name)).join(" / ") });
+  setTimeout(() => renderResult(d, ro), 1600);
 }
 
-function renderResult(k){
-  const r = R[k];
+function renderResult(k, ro){
+  const r = R[k], role = ROLES[ro], label = r.dept + " · " + role.name;
   const nameTxt = userName ? `${userName} 쌤` : "예비 쌤";
   const others = Object.keys(R).filter(x=>x!==k).map(x=>R[x].dept).join(", ");
   $('resultCard').innerHTML = `
@@ -371,26 +449,28 @@ function renderResult(k){
       <div class="lbl" style="color:${r.ink}">MINISTRY NAME TAG</div>
       <svg viewBox="0 0 120 120">${ART[k]}</svg>
       <div class="who" style="color:${r.ink}">${r.dept}</div>
+      <div class="role" style="background:${role.color}">${role.icon}${role.name}</div>
       <div class="jua" style="font-size:22px;margin-bottom:4px" id="nameLine"></div>
       <div class="nick">✦ ${r.nick} ✦</div>
     </div>
     <p class="res-desc">${r.desc}</p>
+    <p class="res-desc" style="margin-top:10px"><b style="color:${role.color}">${role.name}</b> — ${role.desc}</p>
     <div class="chips">${r.chips.map(c=>`<span style="background:${r.bg};color:${r.ink}">${c}</span>`).join("")}</div>
     <div class="verse" style="background:${r.bg}">“${r.verse}”<small>${r.ref}</small></div>
     <div class="gift">🎁 <b>이 화면을 부스 선생님께 보여주세요!</b><br>테스트 참여 선물을 드려요.</div>
     <div class="cta">
       <h3>사진 속 그 자리,<br>내년엔 진짜로 앉아보실래요?</h3>
       <p>${r.wait} ${userName ? "<span id='ctaName'></span>" : "당신을"} 기다리고 있어요.<br>신청하시면 2027 교사 웰컴키트를 드려요!</p>
-      <a class="btn" id="applyBtn" href="#">${r.dept} 신청하기</a>
+      <a class="btn" id="applyBtn" href="#">${label} 신청하기</a>
     </div>
     <button class="btn ghost" style="margin-top:14px" id="retry">다시 해보기</button>
-    <p class="others">다른 사역도 궁금하다면? ${others}</p>`;
+    <p class="others">다른 부서도 궁금하다면? ${others}</p>`;
   $('nameLine').textContent = nameTxt;
   if(userName && $('ctaName')) $('ctaName').textContent = nameTxt + "을";
-  lastResult = r.dept;
+  lastResult = label;
   $('applyBtn').onclick = e => {
     e.preventDefault();
-    $('fTitle').textContent = r.dept + " 신청하기";
+    $('fTitle').textContent = label + " 신청하기";
     $('fName').value = userName;
     $('formBox').style.display = ""; $('doneBox').style.display = "none";
     $('modal').classList.add('on');
