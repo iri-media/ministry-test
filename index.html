@@ -298,51 +298,43 @@ const ART = {
     <rect x="72" y="88" width="6" height="4" rx="1" fill="#FFD84D"/>`
 };
 
+// 부서 질문(1~5): 보기마다 부서 점수 / 역할 질문(6~8): 보기마다 역할
 const Q = [
-  { icon:"🎈", t:"친구들과 모였을 때, 나는 주로?", o:[
-    ["pre","누가 불편하진 않은지 살피며 따뜻하게 챙겨요"],
-    ["ele","게임이나 놀이를 제안하고 분위기를 띄워요"],
-    ["mid","장난도 받아주며 같이 웃다 보면 금방 친해져요"],
-    ["high","조용히 옆에서 진지한 이야기를 들어줘요"],
-    ["ngs","다 같이 해볼 만한 새로운 활동을 기획해요"]]},
-  { icon:"😊", t:"내 마음이 가장 몽글몽글해지는 순간은?", o:[
-    ["pre","누군가 나를 보고 활짝 웃으며 안길 때"],
-    ["ele","함께 무언가를 해내고 다 같이 \"와!\" 할 때"],
-    ["mid","시큰둥하던 친구가 먼저 말을 걸어올 때"],
-    ["high","깊은 대화 끝에 \"고마워요\"라는 말을 들을 때"],
-    ["ngs","함께 만든 결과물을 보며 뿌듯할 때"]]},
-  { icon:"📖", t:"하나님의 말씀을 나눈다면, 나는 이렇게!", o:[
-    ["pre","노래와 율동, 그림으로 쉽고 즐겁게"],
-    ["ele","재미있는 이야기와 퀴즈로 생생하게"],
-    ["mid","요즘 관심사와 연결해 공감하며"],
-    ["high","함께 질문하고 삶과 진로에 연결하며"],
-    ["ngs","직접 만들고 체험하는 활동으로"]]},
-  { icon:"💥", t:"갑자기 소란이 벌어졌다면?", o:[
-    ["pre","일단 꼭 안아주고 토닥토닥 진정시켜요"],
-    ["ele","재치 있는 한마디로 분위기를 확 바꿔요"],
-    ["mid","웃으며 받아주되 선은 분명하게 그어요"],
-    ["high","차분하게 무슨 일인지 이유부터 들어봐요"],
-    ["ngs","다 같이 할 수 있는 활동으로 자연스럽게 전환해요"]]},
-  { icon:"🙏", t:"기도할 때 내 마음이 더 가는 쪽은?", o:[
-    ["pre","아이들이 하나님을 처음 만나는 순간"],
-    ["ele","말씀이 습관이 되어 쑥쑥 자라는 모습"],
-    ["mid","사춘기의 흔들림 속에서도 교회에 머무는 것"],
-    ["high","진로와 입시 앞에서도 믿음을 붙잡는 것"],
-    ["ngs","주일 오후까지 교회가 즐거운 배움터가 되는 것"]]},
-  { icon:"🤝", t:"섬김을 맡는다면, 나는 이런 일이 편해요", o:[
-    ["class","아이들 곁에서 얼굴을 마주하며 만나는 일"],
-    ["admin","출석·명단·준비물처럼 뒤에서 꼼꼼히 챙기는 일"],
-    ["media","영상·음향·사진·디자인을 다루는 일"]]},
-  { icon:"🎨", t:"내가 자신 있는 건?", o:[
-    ["class","대화하고, 들어주고, 기도해 주기"],
-    ["admin","정리, 일정 관리, 문서·엑셀 다루기"],
-    ["media","영상 편집, PPT, 카메라·장비 다루기"]]},
-  { icon:"⛪", t:"내가 꿈꾸는 사역의 한 장면은?", o:[
-    ["class","우리 반 아이들과 둘러앉아 말씀을 나누는 모습"],
-    ["admin","내가 준비한 덕분에 모든 게 매끄럽게 돌아가는 모습"],
-    ["media","내가 띄운 화면과 소리로 예배가 살아나는 모습"]]}
+  { icon:"🎈", t:"어떤 친구들과 함께하면 즐거울 것 같아요?", o:[
+    [{pre:2}, "아장아장 귀여운 꼬마들"],
+    [{ele:2}, "호기심 많은 초등학생들"],
+    [{mid:1, high:1}, "말이 통하는 중고등학생들"]]},
+  { icon:"📖", t:"성경 이야기를 들려준다면?", o:[
+    [{pre:2}, "노래하고 율동하며"],
+    [{ele:2}, "재미있는 이야기와 퀴즈로"],
+    [{mid:1, high:1}, "함께 대화하며"]]},
+  { icon:"😊", t:"나와 더 가까운 모습은?", o:[
+    [{pre:2}, "잘 웃어주고 잘 안아줘요"],
+    [{ngs:2}, "같이 뛰어놀고 만드는 걸 좋아해요"],
+    [{mid:2}, "장난도 잘 받아주는 편이에요"]]},
+  { icon:"💧", t:"아이가 울거나 친구와 다투면?", o:[
+    [{pre:2}, "꼭 안아주며 달래요"],
+    [{ele:2}, "재미있는 말로 분위기를 바꿔요"],
+    [{high:2}, "차분히 이야기를 들어줘요"]]},
+  { icon:"🎨", t:"함께 해보고 싶은 활동은?", o:[
+    [{pre:1, ele:2}, "그림 그리기, 색칠하기"],
+    [{ngs:3}, "요리, 과학 같은 체험 활동"],
+    [{mid:1, high:1}, "고민 상담, 진로 이야기"]]},
+  { icon:"🤝", t:"교회에서 맡는다면 어떤 일이 편해요?", o:[
+    ["class", "아이들 곁에서 함께하기"],
+    ["admin", "출석, 준비물 챙기기"],
+    ["media", "사진, 영상, 음향 다루기"]]},
+  { icon:"✨", t:"내가 자신 있는 건?", o:[
+    ["class", "이야기 들어주고 기도해 주기"],
+    ["admin", "꼼꼼하게 정리하기"],
+    ["media", "컴퓨터, 카메라 다루기"]]},
+  { icon:"🏆", t:"이런 칭찬을 들으면 제일 기뻐요!", o:[
+    ["class", "\"우리 선생님이 최고예요!\""],
+    ["admin", "\"덕분에 모든 게 착착 돌아가요!\""],
+    ["media", "\"오늘 화면이랑 소리 정말 좋았어요!\""]]}
 ];
-const DEPTS = ["pre","ele","mid","high","ngs"], ROLES_K = ["class","admin","media"];
+// 동점이면 앞쪽(아동국) 우선
+const DEPTS = ["pre","ele","ngs","mid","high"], ROLES_K = ["class","admin","media"];
 
 const R = {
   pre:{ dept:"미취학부", nick:"포근한 품의 사역자", color:"var(--pre)", bg:"var(--pre-bg)", ink:"#B8730E",
@@ -397,6 +389,7 @@ function renderQ(){
   const order = q.o.map((x,i)=>i).sort(()=>Math.random()-.5);
   order.forEach((idx,n) => {
     const [k, txt] = q.o[idx];
+    const pick = { v:k, tag:(cur+1) + "ABC"[idx] };
     const b = document.createElement('button');
     b.className = 'opt';
     b.innerHTML = `<b>${"ABCDE"[n]}</b><span></span>`;
@@ -404,7 +397,7 @@ function renderQ(){
     b.onclick = () => {
       b.classList.add('sel');
       setTimeout(() => {
-        ans.push(k); cur++;
+        ans.push(pick); cur++;
         if(cur < Q.length) renderQ(); else finish();
       }, 220);
     };
@@ -412,22 +405,19 @@ function renderQ(){
   });
 }
 
-function pickTop(keys, answers){
-  const score = {}; keys.forEach(k => score[k] = 0);
-  answers.forEach(k => { if(k in score) score[k]++; });
-  const max = Math.max(...Object.values(score));
-  const top = keys.filter(k => score[k]===max);
-  if(top.length === 1) return top[0];
-  for(let i = answers.length-1; i >= 0; i--) if(top.includes(answers[i])) return answers[i];
-  return top[0];
-}
 function finish(){
   $('barFill').style.width = '100%';
   show('s-load');
-  const d = pickTop(DEPTS, ans), ro = pickTop(ROLES_K, ans);
+  const ds = {}; DEPTS.forEach(k => ds[k] = 0);
+  const rs = {}; ROLES_K.forEach(k => rs[k] = 0);
+  ans.forEach(a => {
+    if(typeof a.v === "string") rs[a.v]++;
+    else for(const k in a.v) ds[k] += a.v[k];
+  });
+  const best = (keys, sc) => keys.reduce((b, k) => sc[k] > sc[b] ? k : b, keys[0]);
+  const d = best(DEPTS, ds), ro = best(ROLES_K, rs);
   const label = R[d].dept + " · " + ROLES[ro].name;
-  sendToSheet({ type:"테스트", name:userName, result:label,
-    answers: ans.map(k => (R[k] ? R[k].dept : ROLES[k].name)).join(" / ") });
+  sendToSheet({ type:"테스트", name:userName, result:label, answers: ans.map(a => a.tag).join(" ") });
   setTimeout(() => renderResult(d, ro), 1600);
 }
 
