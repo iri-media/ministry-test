@@ -298,43 +298,21 @@ const ART = {
     <rect x="72" y="88" width="6" height="4" rx="1" fill="#FFD84D"/>`
 };
 
-// 부서 질문(1~5): 보기마다 부서 점수 / 역할 질문(6~8): 보기마다 역할
+// 가벼운 질문 8개 (결과와 직접 관련 없음). 답 조합으로 결과를 정해요.
 const Q = [
-  { icon:"🎈", t:"어떤 친구들과 함께하면 즐거울 것 같아요?", o:[
-    [{pre:2}, "아장아장 귀여운 꼬마들"],
-    [{ele:2}, "호기심 많은 초등학생들"],
-    [{mid:1, high:1}, "말이 통하는 중고등학생들"]]},
-  { icon:"📖", t:"성경 이야기를 들려준다면?", o:[
-    [{pre:2}, "노래하고 율동하며"],
-    [{ele:2}, "재미있는 이야기와 퀴즈로"],
-    [{mid:1, high:1}, "함께 대화하며"]]},
-  { icon:"😊", t:"나와 더 가까운 모습은?", o:[
-    [{pre:2}, "잘 웃어주고 잘 안아줘요"],
-    [{ngs:2}, "같이 뛰어놀고 만드는 걸 좋아해요"],
-    [{mid:2}, "장난도 잘 받아주는 편이에요"]]},
-  { icon:"💧", t:"아이가 울거나 친구와 다투면?", o:[
-    [{pre:2}, "꼭 안아주며 달래요"],
-    [{ele:2}, "재미있는 말로 분위기를 바꿔요"],
-    [{high:2}, "차분히 이야기를 들어줘요"]]},
-  { icon:"🎨", t:"함께 해보고 싶은 활동은?", o:[
-    [{pre:1, ele:2}, "그림 그리기, 색칠하기"],
-    [{ngs:3}, "요리, 과학 같은 체험 활동"],
-    [{mid:1, high:1}, "고민 상담, 진로 이야기"]]},
-  { icon:"🤝", t:"교회에서 맡는다면 어떤 일이 편해요?", o:[
-    ["class", "아이들 곁에서 함께하기"],
-    ["admin", "출석, 준비물 챙기기"],
-    ["media", "사진, 영상, 음향 다루기"]]},
-  { icon:"✨", t:"내가 자신 있는 건?", o:[
-    ["class", "이야기 들어주고 기도해 주기"],
-    ["admin", "꼼꼼하게 정리하기"],
-    ["media", "컴퓨터, 카메라 다루기"]]},
-  { icon:"🏆", t:"이런 칭찬을 들으면 제일 기뻐요!", o:[
-    ["class", "\"우리 선생님이 최고예요!\""],
-    ["admin", "\"덕분에 모든 게 착착 돌아가요!\""],
-    ["media", "\"오늘 화면이랑 소리 정말 좋았어요!\""]]}
+  { icon:"☀️", t:"주말 아침, 나는?", o:["일찍 일어나 산책하기","늦잠이 최고!","일어나자마자 하루 계획 세우기"]},
+  { icon:"🍪", t:"제일 끌리는 간식은?", o:["달콤한 초콜릿","바삭바삭 과자","상큼한 과일"]},
+  { icon:"🧳", t:"여행을 간다면 어디로?", o:["탁 트인 바다","푸른 숲과 산","구경거리 많은 도시"]},
+  { icon:"👫", t:"친구들 사이에서 나는?", o:["분위기 메이커","든든한 들어주는 사람","꼼꼼한 챙김이"]},
+  { icon:"🌸", t:"가장 좋아하는 계절은?", o:["꽃 피는 봄","신나는 여름","포근한 겨울"]},
+  { icon:"⏰", t:"하루 중 제일 좋아하는 시간은?", o:["상쾌한 아침","나른한 오후","조용한 밤"]},
+  { icon:"🛋️", t:"쉬는 날 하고 싶은 건?", o:["집에서 영화 보기","친구 만나 수다 떨기","새로운 거 배워보기"]},
+  { icon:"🎨", t:"나를 색깔로 표현하면?", o:["따뜻한 노랑","시원한 파랑","싱그러운 초록"]}
 ];
-// 동점이면 앞쪽(아동국) 우선
-const DEPTS = ["pre","ele","ngs","mid","high"], ROLES_K = ["class","admin","media"];
+// 결과 비율: 미취학 25 / 취학 25 / 뉴젠스쿨 20 / 중등 15 / 고등 15 (%)
+const DEPT_SHARE = [["pre",25],["ele",25],["ngs",20],["mid",15],["high",15]];
+// 역할 비율: 반교사 50 / 행정교사 25 / 멀티미디어 스탭 25 (%)
+const ROLE_SHARE = [["class",50],["admin",25],["media",25]];
 
 const R = {
   pre:{ dept:"미취학부", nick:"포근한 품의 사역자", color:"var(--pre)", bg:"var(--pre-bg)", ink:"#B8730E",
@@ -388,8 +366,8 @@ function renderQ(){
   // 보기 순서 섞기 (결과가 위치로 드러나지 않게)
   const order = q.o.map((x,i)=>i).sort(()=>Math.random()-.5);
   order.forEach((idx,n) => {
-    const [k, txt] = q.o[idx];
-    const pick = { v:k, tag:(cur+1) + "ABC"[idx] };
+    const txt = q.o[idx];
+    const pick = { tag:(cur+1) + "ABC"[idx] };
     const b = document.createElement('button');
     b.className = 'opt';
     b.innerHTML = `<b>${"ABCDE"[n]}</b><span></span>`;
@@ -405,19 +383,16 @@ function renderQ(){
   });
 }
 
+function hash(str){ let h = 2166136261; for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function pickShare(table, n){ let acc = 0; for(const [k,w] of table){ acc += w; if(n < acc) return k; } return table[0][0]; }
 function finish(){
   $('barFill').style.width = '100%';
   show('s-load');
-  const ds = {}; DEPTS.forEach(k => ds[k] = 0);
-  const rs = {}; ROLES_K.forEach(k => rs[k] = 0);
-  ans.forEach(a => {
-    if(typeof a.v === "string") rs[a.v]++;
-    else for(const k in a.v) ds[k] += a.v[k];
-  });
-  const best = (keys, sc) => keys.reduce((b, k) => sc[k] > sc[b] ? k : b, keys[0]);
-  const d = best(DEPTS, ds), ro = best(ROLES_K, rs);
+  const key = ans.map(a => a.tag).join(" ");
+  const d = pickShare(DEPT_SHARE, hash("dept|" + key) % 100);
+  const ro = pickShare(ROLE_SHARE, hash("role|" + key) % 100);
   const label = R[d].dept + " · " + ROLES[ro].name;
-  sendToSheet({ type:"테스트", name:userName, result:label, answers: ans.map(a => a.tag).join(" ") });
+  sendToSheet({ type:"테스트", name:userName, result:label, answers:key });
   setTimeout(() => renderResult(d, ro), 1600);
 }
 
